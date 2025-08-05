@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Explore Zanzibar - About Us</title>
+  <style>
+    /* Background */
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: url('image5.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: black;
+      position: relative;
+      overflow-y: auto;
+    }
+
+    /* Light overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(255, 255, 255, 0.3);
+      z-index: -1;
+    }
+
+    /* Navigation (like index.html) */
+    nav {
+      width: 100%;
+      padding: 1em 0;
+      text-align: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 999;
+      background: transparent; /* no box or shadow */
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      gap: 1.5em;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: 700;
+      padding: 0.5em 1.1em;
+      border-radius: 25px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      background-color: white;
+      color: #003366;
+    }
+
+    /* About text container */
+    .about-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+
+      margin: 120px auto 40px;
+      max-width: 700px;
+      padding: 0 1em;
+      color: black;
+      font-weight: 600;
+      line-height: 1.6;
+      font-size: 1.1em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <ul>
+    
+      <li><a href="home.html">Home</a></li>
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="pages.html">Page</a></li>
+      <li><a href="booking.html">Booking</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+    
+    </ul>
+  </nav>
+
+  <!-- About Text -->
+  <div class="about-text">
+    <p>
+      Welcome to Explore Zanzibar! We are passionate about showcasing the beauty and culture of Zanzibar's amazing destinations.
+      Our mission is to provide you with the best travel experience, whether you're exploring historic Stone Town, relaxing on the pristine beaches of Nungwi and Kendwa, or discovering the lush Jozani Forest.
+    </p>
+    <p>
+      We believe in sustainable tourism and supporting local communities, making sure your journey is both enjoyable and meaningful.
+      Thank you for choosing Explore Zanzibar to plan your adventure.
+    </p>
+  </div>
+
+</body>
+</html>

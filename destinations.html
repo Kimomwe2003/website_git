@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Explore Zanzibar - Destinations</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('image6.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(0, 0, 0, 0.3); /* lighter overlay */
+      z-index: -1;
+    }
+
+    /* Navigation */
+    header nav {
+      background-color: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(4px);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      padding: 10px 20px;
+      margin: 0;
+      flex-wrap: wrap;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.2em;
+      font-weight: bold;
+      padding: 6px 12px;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: #ffcc00;
+    }
+
+    /* Destination content */
+    .destinations {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 120px 2em 2em;
+      text-align: center;
+    }
+
+    .destinations p {
+      font-size: 1.2em;
+      line-height: 1.6;
+      color: #fff; /* brighter white text */
+      text-shadow: 0 0 6px rgba(0, 0, 0, 0.7); /* stronger shadow */
+      margin-bottom: 1.8em;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1em 0;
+      color: white;
+      background-color: transparent;
+      text-shadow: 0 0 5px rgba(0,0,0,0.6);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <ul>
+      
+        <li><a href="home.html">Home</a></li>
+        <li><a href="destinations.html" class="active">Destinations</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="pages.html">Pages</a></li>
+    
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="destinations">
+      <p>Stone Town is a cultural gem known for its historic buildings, winding alleys, and rich Swahili heritage. It’s the perfect place to explore markets, architecture, and history.</p>
+
+      <p>Nungwi and Kendwa are beach lovers' paradise, offering soft white sand, calm turquoise waters, and unforgettable sunsets — great for relaxing or partying by the sea.</p>
+
+      <p>Jozani Forest is Zanzibar’s natural retreat where you can spot red colobus monkeys and explore peaceful forest trails surrounded by unique wildlife and plants.</p>
+
+      <p>Forodhani Gardens is a lively seaside park in Stone Town that comes alive at night with food stalls, ocean views, and local street food favorites like Zanzibar pizza and grilled seafood.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Explore Zanzibar. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

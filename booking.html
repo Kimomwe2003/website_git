@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Zanzibar - Booking</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+      background: url('image5.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: black;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background: transparent;
+      padding: 1em 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2em;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: black;
+      font-weight: bold;
+      font-size: 1em;
+    }
+
+    .form-wrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-width: 500px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1em;
+    }
+
+    label {
+      display: none;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+      padding: 0.8em;
+      border: 1px solid black;
+      border-radius: 5px;
+      font-size: 1em;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: black;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="pages.html">Page</a></li>
+      <li><a href="booking.html" class="active">Booking</a></li>
+    
+    </ul>
+  </nav>
+
+  <div class="form-wrapper">
+    <form id="bookingForm" action="#" method="post">
+      <input type="text" id="fullName" name="fullName" placeholder="Full Name" required>
+      <input type="email" id="email" name="email" placeholder="Email Address" required>
+      <input type="tel" id="phone" name="phone" placeholder="Phone Number" required>
+      <select id="destination" name="destination" required>
+        <option value="" disabled selected>Select Destination</option>
+        <option value="stoneTown">Stone Town</option>
+        <option value="nungwi">Nungwi Beach</option>
+        <option value="kendwa">Kendwa Beach</option>
+        <option value="jozaniForest">Jozani Forest</option>
+        <option value="spiceFarms">Spice Farms</option>
+        <option value="prisonIsland">Prison Island</option>
+        <option value="pajeBeach">Paje Beach</option>
+      </select>
+      <input type="date" id="checkin" name="checkin" required>
+      <input type="date" id="checkout" name="checkout" required>
+      <textarea id="requests" name="requests" rows="3" placeholder="Special Requests"></textarea>
+      <button type="submit">Book Now</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = {
+        full_name: document.getElementById('fullName').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        destination: document.getElementById('destination').value,
+        check_in: document.getElementById('checkin').value,
+        check_out: document.getElementById('checkout').value,
+        special_requests: document.getElementById('requests').value,
+      };
+
+      fetch('http://127.0.0.1:8000/api/bookings/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+      .then(response => {
+        if (!response.ok) throw new Error('Network response was not ok ' + response.status);
+        return response.json();
+      })
+      .then(data => {
+        alert('Booking successful!');
+        this.reset();
+      })
+      .catch(error => {
+        alert('Booking failed: ' + error.message);
+      });
+    });
+  </script>
+
+</body>
+</html>

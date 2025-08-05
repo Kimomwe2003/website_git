@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact - Explore Zanzibar</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: url('image6.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      -webkit-tap-highlight-color: transparent; /* remove tap highlight on mobile */
+    }
+
+    nav {
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 12px 0;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1em;
+      padding: 6px 12px;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #ffcc00;
+    }
+
+    main {
+      flex: 1 0 auto;
+      position: relative;
+      overflow: hidden;
+      padding: 20px;
+      touch-action: manipulation; /* improves touch behavior */
+    }
+
+    .marquee {
+      position: absolute;
+      top: -100%;
+      width: 100%;
+      text-align: center;
+      animation: scrollDown 5s linear infinite;
+      font-size: 1.3em;
+      line-height: 2;
+      text-shadow: 0 0 6px rgba(0,0,0,0.75);
+      user-select: none;
+    }
+
+    /* Paused state */
+    .marquee.paused {
+      animation-play-state: paused !important;
+    }
+
+    .marquee p {
+      margin: 0.6em 0;
+    }
+
+    .marquee a {
+      color: #00d4ff;
+      text-decoration: none;
+      font-weight: bold;
+      text-shadow: 0 0 4px rgba(0,0,0,0.75);
+    }
+
+    .marquee a:hover {
+      text-decoration: underline;
+    }
+
+    .icon {
+      margin-right: 8px;
+    }
+
+    @keyframes scrollDown {
+      0% {
+        top: -100%;
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      85% {
+        top: 100%;
+        opacity: 1;
+      }
+      95% {
+        opacity: 0;
+      }
+      100% {
+        top: 100%;
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .marquee {
+        font-size: 1.1em;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="about.html">About Us</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="booking.html">Booking</a>
+    <a href="pages.html">Pages</a>
+  </nav>
+
+  <main>
+    <div class="marquee" id="marquee">
+      <p><span class="icon">📧</span>Email: <a href="mailto:lidyakimomwe@gmail.com">lidyakimomwe@gmail.com</a></p>
+      <p><span class="icon">📷</span>Instagram: <a href="https://instagram.com/kimlee_167" target="_blank" rel="noopener noreferrer">@kimlee_167</a></p>
+      <p><span class="icon">🎵</span>TikTok: <a href="https://tiktok.com/@kimlee_167" target="_blank" rel="noopener noreferrer">@kimlee_167</a></p>
+      <p><span class="icon">💬</span>WhatsApp: <a href="https://wa.me/255627007203" target="_blank" rel="noopener noreferrer">+255 627 007 203</a></p>
+    </div>
+  </main>
+
+  <script>
+    const marquee = document.getElementById('marquee');
+
+    // Pause animation when user touches or hovers
+    function pauseAnimation() {
+      marquee.classList.add('paused');
+    }
+    // Resume animation when user stops touching or hovering
+    function resumeAnimation() {
+      marquee.classList.remove('paused');
+    }
+
+    // For mouse users
+    marquee.addEventListener('mouseenter', pauseAnimation);
+    marquee.addEventListener('mouseleave', resumeAnimation);
+
+    // For touch users
+    marquee.addEventListener('touchstart', pauseAnimation);
+    marquee.addEventListener('touchend', resumeAnimation);
+    marquee.addEventListener('touchcancel', resumeAnimation);
+  </script>
+
+</body>
+</html>

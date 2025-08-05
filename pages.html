@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Explore Zanzibar - Pages</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0 20px 40px;
+      background-image: url('image2.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+    }
+
+    header {
+      padding: 1em 0;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 2em;
+      background-color: transparent;
+      padding-bottom: 1em;
+      position: relative;
+      z-index: 10;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1em;
+      font-weight: bold;
+      padding: 0.3em 0.6em;
+      transition: color 0.3s ease;
+      text-shadow: 0 0 5px rgba(0,0,0,0.7);
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #00bfff;
+      text-decoration: none;
+      text-shadow: 0 0 8px #00bfff;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 1.5em 2em;
+      text-align: center;
+      color: #dceeff;
+      position: relative;
+      z-index: 10;
+      background: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    h1 {
+      margin-bottom: 0.5em;
+      font-size: 2.5em;
+      color: #00bfff;
+      text-shadow: 0 0 10px #00bfff;
+    }
+
+    ul.page-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 1em;
+      font-size: 1.2em;
+    }
+
+    ul.page-list li {
+      margin: 0.5em 0;
+      padding: 0.4em 0;
+      border-bottom: 1px solid #00bfff55;
+    }
+
+    ul.page-list li a {
+      color: #dceeff;
+      text-decoration: none;
+    }
+
+    footer {
+      text-align: center;
+      color: white;
+      margin-top: 3em;
+      padding-bottom: 1em;
+      position: relative;
+      z-index: 10;
+      text-shadow: 0 0 5px rgba(0,0,0,0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="booking.html">Booking</a>
+      <a href="pages.html" class="active">Pages</a>
+    </nav>
+  </header>
+
+  <main>
+    <p id="pageCountText"></p>
+
+    <ul class="page-list" id="pageList">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="booking.html">Booking</a></li>
+      <li><a href="pages.html">Pages</a></li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Explore Zanzibar. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Count the number of pages listed in the UL and show it above
+    const pageList = document.getElementById('pageList');
+    const pageCountText = document.getElementById('pageCountText');
+
+    const totalPages = pageList.children.length;
+
+  </script>
+
+</body>
+</html>
